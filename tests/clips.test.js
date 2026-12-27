@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { buildRegistry, renderClipsModule, updateServiceWorker, wordsFor } from '../scripts/clips-registry.mjs';
+import { LANGUAGES, t } from '../js/i18n.js';
 import { itemSets } from '../js/items.js';
 import { letterSets } from '../js/letters.js';
 
@@ -38,6 +39,15 @@ describe('clip registry', () => {
       assert.ok(word?.shape && !word.image, 'a shape has no picture file');
     }
     assert.ok(wordsFor('en').some((w) => w.label === 'Star'));
+  });
+
+  it('includes the phrases the games say, in every language', () => {
+    for (const lang of Object.keys(LANGUAGES)) {
+      const word = wordsFor(lang).find((w) => w.id === 'well-done');
+      assert.equal(word?.label, t(lang, 'wellDone'));
+    }
+    const registry = buildRegistry({ ka: { female: ['well-done'] } });
+    assert.deepEqual(registry, { ka: { female: { 'ყოჩაღ!': 'assets/audio/ka/female/well-done.wav' } } });
   });
 
   it('maps existing files to labels and ignores unknown ids', () => {

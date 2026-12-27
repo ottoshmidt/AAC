@@ -158,7 +158,7 @@ npm run record            # then open http://localhost:8888/record.html
 
 The page lists every word of the chosen language: the picture labels and
 then the letters of that language's own alphabet, shown large instead of a
-picture. Pick the language, the voice (**Female voice** or **Male voice**:
+picture, and last the praise the games say ("Well done!", ყოჩაღ!). Pick the language, the voice (**Female voice** or **Male voice**:
 each word can be recorded in both) and the **Microphone** (e.g. a USB mic; the
 choice is remembered, and the list shows device names once the page has
 been allowed to use the microphone), and for each picture click **Record**, say

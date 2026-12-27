@@ -213,6 +213,7 @@ export const clips = {
       "ხ": "assets/audio/ka/female/ka-31.wav",
       "ჯ": "assets/audio/ka/female/ka-32.wav",
       "ჰ": "assets/audio/ka/female/ka-33.wav",
+      "ყოჩაღ!": "assets/audio/ka/female/well-done.wav",
     },
   },
 };

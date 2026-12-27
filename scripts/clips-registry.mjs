@@ -8,9 +8,11 @@
  * word (ვაშლი in Mixed and Fruit) share one recording. A clip file is named
  * after the first item (in itemSets order) that has that label. The Matching
  * shapes (js/shapes.js) and the letters of the language's own alphabet
- * (js/letters.js) are recorded the same way.
+ * (js/letters.js) are recorded the same way, and so are the phrases the games
+ * say (SPOKEN_PHRASES in js/i18n.js).
  */
 
+import { SPOKEN_PHRASES, t } from '../js/i18n.js';
 import { itemSets, labelFor } from '../js/items.js';
 import { letterSets } from '../js/letters.js';
 import { SHAPES } from '../js/shapes.js';
@@ -33,11 +35,12 @@ export function wordsFor(lang) {
     if (!byLabel.has(word.label)) byLabel.set(word.label, word);
   };
   // The pictures first, then the Matching shapes, then the letters of that
-  // language's own alphabet. js/record.js builds the same list in the same
+  // language's own alphabet, then the spoken phrases. js/record.js builds the same list in the same
   // order, so a clip keeps its file name.
   for (const item of Object.values(itemSets).flat()) add({ id: item.id, label: labelFor(item, lang), image: item.image ?? '' });
   for (const shape of SHAPES) add({ id: shape.id, label: labelFor(shape, lang), image: '', shape: true });
   for (const letter of letterSets[lang] ?? []) add({ id: letter.id, label: labelFor(letter, lang), image: '', text: letter.text });
+  for (const { id, key, text } of SPOKEN_PHRASES) add({ id, label: t(lang, key), image: '', text });
   return [...byLabel.values()];
 }
 

@@ -370,3 +370,10 @@ export function missingKeys() {
   const keys = new Set(Object.values(STRINGS).flatMap((s) => Object.keys(s)));
   return Object.entries(STRINGS).flatMap(([lang, s]) => [...keys].filter((k) => !(k in s)).map((k) => `${lang}.${k}`));
 }
+
+/**
+ * Interface texts the games say aloud (ctx.say), so they can be recorded like
+ * the words: `id` names the clip file, `key` is the text, `text` is what the
+ * recording page shows in place of a picture.
+ */
+export const SPOKEN_PHRASES = [{ id: 'well-done', key: 'wellDone', text: '👏' }];

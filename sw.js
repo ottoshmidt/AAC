@@ -9,7 +9,7 @@
 // Downloaded voices live in a separate cache managed by js/piper.js
 // ('aac-voices-…'); it is left alone here so updates never re-download them.
 
-const CACHE_NAME = 'aac-app-v101';
+const CACHE_NAME = 'aac-app-v102';
 const VOICE_CACHE_PREFIX = 'aac-voices-';
 
 const PRECACHE = [
@@ -444,6 +444,7 @@ const PRECACHE = [
   'assets/audio/ka/female/ka-31.wav',
   'assets/audio/ka/female/ka-32.wav',
   'assets/audio/ka/female/ka-33.wav',
+  'assets/audio/ka/female/well-done.wav',
   // clips:end
 ];
 

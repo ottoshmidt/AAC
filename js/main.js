@@ -5,7 +5,7 @@
  */
 import { CATEGORIES, games } from './games/index.js';
 import { applyStrings, LANGUAGES, t } from './i18n.js';
-import { clipFor, itemSets, labelFor, RECORDED_PREFIX, RECORDED_VOICES, recordedCount, recordedVoiceOf } from './items.js';
+import { clipFor, clipForText, itemSets, labelFor, RECORDED_PREFIX, RECORDED_VOICES, recordedCount, recordedVoiceOf } from './items.js';
 import { PIPER_VOICES, PiperVoice, piperDownloadBytes } from './piper.js';
 import { DEFAULTS, loadSettings, sanitize, saveSettings, VOICE_KEYS } from './settings.js';
 import { Speech } from './speech.js';
@@ -94,9 +94,10 @@ function speakItem(item) {
   speech.speak(utteranceFor(item), spokenVoiceFor(item.lang ?? lang()));
 }
 
-/** Speak any text in the current language and voice. @param {string} text */
+/** Speak any text in the current language and voice, from its clip if it is recorded. @param {string} text */
 function say(text) {
-  speech.speak({ text, lang: LANGUAGES[lang()].speechLang }, spokenVoiceFor());
+  const clip = clipForText(text, lang(), recordedVoiceOf(voiceFor(lang())));
+  speech.speak({ text, lang: LANGUAGES[lang()].speechLang, clip }, spokenVoiceFor());
 }
 
 /**

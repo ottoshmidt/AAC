@@ -5,8 +5,8 @@
  * record server (npm run record). Words are the distinct labels of all
  * picture sets; items sharing a word share the clip. Each word can be
  * recorded in two voices (female, male); the app's Voice setting picks one.
- * Words are every picture, every Matching shape and the letters of the
- * language's own alphabet.
+ * Words are every picture, every Matching shape, the letters of the
+ * language's own alphabet and the phrases the games say ("Well done!").
  *
  * Saving a clip stays on the same word unless "Next word after saving" is
  * ticked, so a recording can be heard and redone right away.
@@ -16,7 +16,7 @@
  * next to the pictures.
  */
 
-import { LANGUAGES } from './i18n.js';
+import { LANGUAGES, SPOKEN_PHRASES, t } from './i18n.js';
 import { itemSets, labelFor, RECORDED_VOICES } from './items.js';
 import { letterSets } from './letters.js';
 import { SHAPES } from './shapes.js';
@@ -78,11 +78,12 @@ function wordsFor(lang) {
     if (!byLabel.has(word.label)) byLabel.set(word.label, word);
   };
   // The pictures first, then the Matching shapes, then the letters of that
-  // language's own alphabet. Same order as scripts/clips-registry.mjs, so a
+  // language's own alphabet, then the spoken phrases. Same order as scripts/clips-registry.mjs, so a
   // clip keeps its file name.
   for (const item of Object.values(itemSets).flat()) add({ id: item.id, label: labelFor(item, lang), image: item.image ?? '' });
   for (const shape of SHAPES) add({ id: shape.id, label: labelFor(shape, lang), image: '', shape });
   for (const letter of letterSets[lang] ?? []) add({ id: letter.id, label: labelFor(letter, lang), image: '', text: letter.text });
+  for (const { id, key, text } of SPOKEN_PHRASES) add({ id, label: t(lang, key), image: '', text });
   return [...byLabel.values()];
 }
 

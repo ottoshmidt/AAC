@@ -370,5 +370,16 @@ export function labelFor(item, lang) {
  * @param {string} [voice]  a recorded voice name, e.g. 'female'
  */
 export function clipFor(item, lang, voice) {
-  return item.audio?.[lang] ?? (voice ? clips[lang]?.[voice]?.[labelFor(item, lang)] : undefined);
+  return item.audio?.[lang] ?? clipForText(labelFor(item, lang), lang, voice);
+}
+
+/**
+ * The recorded clip of any text (a label, or a phrase such as "Well done!").
+ * @param {string} text
+ * @param {string} lang
+ * @param {string} [voice]  a recorded voice name, e.g. 'female'
+ * @returns {string | undefined}
+ */
+export function clipForText(text, lang, voice) {
+  return voice ? clips[lang]?.[voice]?.[text] : undefined;
 }
